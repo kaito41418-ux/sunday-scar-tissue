@@ -1,0 +1,32 @@
+{
+  "schedule": "https://raw.githubusercontent.com/nflverse/nfldata/d6a83f5d8d06bccda89f617c37b601fbeb8238af/data/games.csv",
+  "sha256": {
+    "games.csv": "9fdaa4d492ea57fa4d90660822ad7ef61cf1ed1fd990c4288b8f9f82c9dae1c2",
+    "play_by_play_2000.csv.gz": "18804cf9e8299adbbb6cdaca479aa2b33f3a76f4389afe5ccdc654b12477d7e8",
+    "play_by_play_2001.csv.gz": "d647caa4d5546988cd3c4fede2a700baa66d6e10cea7b7d69b6434c7d4b27053",
+    "play_by_play_2002.csv.gz": "fb1f15cefc01ac96883f493c1542f6bb6b8d2dc17c4de5ff90ef2737b4f3a3fa",
+    "play_by_play_2003.csv.gz": "626bc90776e038a41155b25db0984cee111113dc04215314a27bf461725e9ee8",
+    "play_by_play_2004.csv.gz": "6873eb1d4ae3c8164d7436f07c94a31dfad21a7ee11562c7abea4a5d0c0a4dd4",
+    "play_by_play_2005.csv.gz": "a7722032d7b0a39e3b3c009cf407610a8a4d38666ec99f787d3fdd478d1e3cf3",
+    "play_by_play_2006.csv.gz": "fae6943bf815fa628759e080e1d4646c7587d951ceb8a4509f73d3246b691733",
+    "play_by_play_2007.csv.gz": "5208bbdf8aba7bd088dab2d30aeb41656b5e5ea821ffbdf3d466ae657a2810ec",
+    "play_by_play_2008.csv.gz": "35e2bbdfd241a6882bd819f150ee295765424bf0f6d298d434c346324aae84fa",
+    "play_by_play_2009.csv.gz": "f2dbd862934f3d884ccc7693bb01d454a22e42dcaf293168f17278064f5c0f69",
+    "play_by_play_2010.csv.gz": "e40194b716c0e98c0d4d84c163aecdd7f801ea1560fcaf675a91edfa7af44110",
+    "play_by_play_2011.csv.gz": "593f67c02226fe0790d7acb2a1e94958a15f0bbad26dfe1aa9e0bfa51027243a",
+    "play_by_play_2012.csv.gz": "3dedce91171228d636a6be43723b302ee98f3adc3cb67f25a2f1fcbdefef787e",
+    "play_by_play_2013.csv.gz": "e33c6c670acfc3d65872004b08810cf1d8b39258094216cb85eb4b724e8ba5f1",
+    "play_by_play_2014.csv.gz": "4eec3abdc7e240cb138782b9146decba053ba003d1f35f7b18df0bfe5859da3b",
+    "play_by_play_2015.csv.gz": "110fd640ed1c37c01e8c9172b4dc5dd06f3054af5bd82a32523f7c7cce900f01",
+    "play_by_play_2016.csv.gz": "07b7891c8423b5be02f51210c18b0ed30f41d5ee295552750fde811922428b85",
+    "play_by_play_2017.csv.gz": "7e8fd25fff875bfe2712da4d0f8e0d2d23e29ade8ee6fadde65d01faeaa95128",
+    "play_by_play_2018.csv.gz": "11617aecb99b99acfc053ee8eeb96f02d46c33e00e682d9395f0aabe3382d64f",
+    "play_by_play_2019.csv.gz": "166a85ff5cb4fb6c76fa4d20c5614d1d73f83ed32b2f70516d89b0d6e4c7b5e0",
+    "play_by_play_2020.csv.gz": "71550eb9d23b0d9e835c329a81018cda3d884145c80ac5969e091be84b806023",
+    "play_by_play_2021.csv.gz": "82e8e33c8572d7551a7cb01478c0b728ceb6ee86c5d0ae1a6658611702bf3f67",
+    "play_by_play_2022.csv.gz": "22a11c660d79125406a31ebf1af83d2df58fe32ca9b1ddc13a8582bf3daa1488",
+    "play_by_play_2023.csv.gz": "05c0db35e6e7276f11b4e8495dac0c4a08a1dbc1890b4ce3b840761e3ce7f553",
+    "play_by_play_2024.csv.gz": "323fe04d88243977fafb83749d797cf5aa742cd4056e24b1de9d3215db286b13",
+    "play_by_play_2025.csv.gz": "c5d8ea60b5b9163a6db133a0a7a868fb4a325cda03a22e9e1cf620a6868ac280"
+  }
+}
