@@ -27,3 +27,7 @@ The service uses nflverse schedules and play-by-play, which includes nflfastR mo
 - [nflfastR win probability model](https://www.nflfastr.com/reference/calculate_win_probability.html)
 - [nflverse schedules, source snapshot](https://github.com/nflverse/nfldata/blob/d6a83f5d8d06bccda89f617c37b601fbeb8238af/data/games.csv)
 - [nflverse-data release license, CC BY 4.0](https://github.com/nflverse/nflverse-data/blob/main/LICENSE.md)
+
+## Dallas–Fort Worth championship comparison
+
+The local comparison covers finals decided in calendar years 2000 through 2025, inclusive. A best-of-seven series counts once, as does a Super Bowl. The reader’s starting year is inclusive. The team name in each table row links to the title history used for that sport. The eight entries include both Dallas-area appearances in 2011: the Mavericks won the NBA title and the Rangers lost the World Series. The hockey final cancelled in 2005 generated no appearance.
