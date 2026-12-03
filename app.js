@@ -81,9 +81,18 @@ function drawTrace(trace) {
 const stageNames={WC:'Wild Card',DIV:'Divisional',CON:'Conference final',SB:'Super Bowl'};
 function cases() {
   const index=data.meta.minutes.indexOf(state.minutes);
-  const games=data.games.filter(g=>g.team==='DAL'&&g.peaks[index]!==null&&g.peaks[index]>=state.threshold)
+  const group=el('dallas-group').value;
+  const archive=data.dallasGames.filter(game=>group==='all'||game.occasions.includes(group));
+  const thresholdIndex=data.meta.thresholds.indexOf(state.threshold);
+  const qualifying=archive.filter(game=>game.levels[index]>thresholdIndex);
+  const lossIds=new Set(qualifying.filter(game=>game.result==='loss').map(game=>game.id));
+  const ties=qualifying.filter(game=>game.result==='tie').length;
+  const games=data.games.filter(g=>g.team==='DAL'&&lossIds.has(g.id))
     .sort((a,b)=>b.peaks[index]-a.peaks[index]||a.date.localeCompare(b.date));
-  el('tape-count').textContent=games.length+' DALLAS '+(games.length===1?'LOSS':'LOSSES')+' · SORTED BY PEAK INSIDE YOUR WINDOW';
+  const groupName={all:'Dallas',thanksgiving:'Thanksgiving',division:'division',playoffs:'playoff'}[group];
+  el('tape-count').textContent=archive.length+' '+groupName+' games in the archive. '
+    +qualifying.length+' reached '+Math.round(state.threshold*100)+'% inside the selected window. '
+    +'Dallas lost '+games.length+' of those games'+(ties?' and tied '+ties:'')+'.';
   el('games').replaceChildren();
   for(const g of games.slice(0,state.gameLimit)) {
     const chance=(100*g.peaks[index]).toFixed(1)+'%', record=make('details'), summary=make('summary');
@@ -118,13 +127,16 @@ function render() {
   chart(ranking);cases();
 }
 async function start() {
-  const response=await fetch('./data.json');if(!response.ok)throw new Error('Dataset unavailable');
+  const response=await fetch('./data.json?v=dallas-games');if(!response.ok)throw new Error('Dataset unavailable');
   data=await response.json();
   const select=el('team');select.replaceChildren();
   for(const t of [...data.teams].sort((a,b)=>a.name.localeCompare(b.name))){const o=make('option',t.name);o.value=t.id;select.append(o)}
   select.value=state.team;select.disabled=false;select.onchange=()=>choose(select.value);
   actions('minutes','minutes',data.meta.minutes,x=>x+':00');
   actions('threshold','threshold',data.meta.thresholds,x=>Math.round(100*x)+'%');
+  const gameGroup=el('dallas-group');
+  gameGroup.disabled=false;
+  gameGroup.onchange=()=>{state.gameLimit=4;cases()};
   el('expand').onclick=()=>{state.expanded=!state.expanded;render()};
   el('more').onclick=()=>{state.gameLimit+=8;cases()};
   render();
