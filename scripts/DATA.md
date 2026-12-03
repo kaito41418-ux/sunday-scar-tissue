@@ -18,6 +18,8 @@ The first run downloads one schedules CSV and 26 compressed play-by-play files. 
 - The play description and displayed game clock identify the snap immediately **after** the model estimated the displayed pre-play probability. Dallas traces retain up to 28 evenly spaced chronological live-play samples plus the peak. Multiple plays may share a game clock. The final score comes from the schedules file, independent of the model.
 - Full precision determines every qualifying threshold. Presentation probabilities in the download are rounded to six decimal places. The builder verifies that all Dallas scenario loss counts can be reproduced from the downloadable loss records.
 
+The Dallas game filter uses the fourth Thursday of November for Thanksgiving, the schedule’s division flag for opponents in the same division that season, and the postseason game type for playoff appearances. The groups can overlap. The download includes one record per Dallas game in `dallasGames`. For each clock window, `levels` counts how many of the four ascending probability thresholds the team reached at full precision.
+
 ## Sources
 
 The service uses nflverse schedules and play-by-play, which includes nflfastR model estimates and play descriptions. This project filtered, normalized and aggregated the source records. No team, league or data provider endorsement is implied.

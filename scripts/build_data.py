@@ -1,6 +1,7 @@
 """Rebuild dist/data.json from nflverse schedules and play-by-play; Python 3.10+, pandas, numpy."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -64,6 +65,7 @@ def compute(cache):
     sm={(team,m,t):[0,0,0] for team in NAMES for m in MINUTES for t in THRESHOLDS}
     teams={team:dict(id=team,name=name,games=0,losses=0,lateChances=0,letdowns=0,rate=0,
                      playoffLetdowns=0,pain=0) for team,name in NAMES.items()}
+    dallas_games=[]
     losses=[];seen=set()
     for season in SEASONS:
         df=pd.read_csv(cache/f'play_by_play_{season}.csv.gz',usecols=COLUMNS,low_memory=False)
@@ -101,6 +103,18 @@ def compute(cache):
                             case[0]+=1;case[1]+=int(lost);case[2]+=int(tied)
                 crossed=peak>=.75
                 agg['lateChances']+=int(crossed)
+                if team=='DAL':
+                    played=date.fromisoformat(g.gameday)
+                    occasions=[]
+                    if played.month==11 and played.weekday()==3 and 22<=played.day<=28:
+                        occasions.append('thanksgiving')
+                    if g.div_game==1:
+                        occasions.append('division')
+                    if post:
+                        occasions.append('playoffs')
+                    levels=[sum(val>=t for t in THRESHOLDS) for val in peaks]
+                    result='win' if won else 'tie' if tied else 'loss'
+                    dallas_games.append(dict(id=gid,occasions=occasions,levels=levels,result=result))
                 if not lost: continue
                 pain=max(0.,100*(2*peak-1))*(2 if post else 1)
                 if crossed:
@@ -143,6 +157,7 @@ def compute(cache):
         expected=sum(e['team']=='DAL' and e['peaks'][MINUTES.index(s['minutes'])] is not None and e['peaks'][MINUTES.index(s['minutes'])]>=s['threshold'] for e in losses)
         assert expected==s['losses'],(s,expected)
     return dict(meta=meta,teams=list(teams.values()),scenarios=scenarios,
+                dallasGames=sorted(dallas_games,key=lambda game:game['id']),
                 games=sorted(losses,key=lambda g:(g['date'],g['id'])))
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
